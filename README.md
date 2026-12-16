@@ -2,7 +2,7 @@
 
 Personal site of Bruno Santos: a one-screen landing page and a CV styled as a component datasheet, in English and Portuguese.
 
-Plain static HTML, no build step. `site/` is what gets served; every push to `main` is deployed automatically by Cloudflare Pages.
+Plain static HTML, no build step. `site/` is what gets served; every push to `main` is deployed automatically by Cloudflare (Workers Builds, static assets only; config in `wrangler.jsonc`).
 
 ```
 site/

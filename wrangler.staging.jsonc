@@ -1,0 +1,12 @@
+// Staging: same static site as wrangler.jsonc, served by a separate Worker
+// that Workers Builds deploys on every push to dev (staging.brunations.com,
+// behind Cloudflare Access). Deploy command: npx wrangler deploy -c wrangler.staging.jsonc
+{
+  "name": "brunations-site-staging",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

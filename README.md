@@ -10,8 +10,11 @@ site/
   cv/index.html     CV / datasheet (EN)
   pt/               Portuguese versions
   assets/img/       photos (LART)
+  assets/pcb/       3D renders of PCBs
   404.html, favicon.svg, _headers
 ```
+
+PCB renders go in `site/assets/pcb/<project>/`, one folder per project (e.g. `pcb/esp32-breakout/`). Inside, each board gets a `<board>.glb` (optimised 3D model for the viewer) and a `<board>.webp` (still render, used as poster/fallback), e.g. `pcb/esp32-breakout/board.glb` + `pcb/esp32-breakout/board.webp`. Pages reference them as `/assets/pcb/<project>/<file>`. Keep each file under 25 MiB (Cloudflare's per-asset limit; aim for under ~5 MB). They're cached for a week (`_headers`), so give a changed render a new name rather than overwriting it.
 
 Preview locally: `python3 -m http.server -d site 8000`, then open http://localhost:8000.
 

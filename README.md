@@ -7,7 +7,7 @@ Plain static HTML, no build step. `site/` is what gets served; every push to `ma
 ```
 site/
   index.html        landing (EN)
-  cv/index.html     CV / datasheet (EN)
+  cv/index.html     "in construction" placeholder (the CV itself is in drafts/)
   pt/               Portuguese versions
   assets/img/       photos (LART)
   assets/pcb/       3D renders of PCBs

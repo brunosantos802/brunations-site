@@ -164,7 +164,12 @@ h2{margin:0 0 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;fon
 </ul>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #444">Altium · STM32H5 · CAN · Ethernet · estado: esquemático</div>
 </div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EEEDE8; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #555">Render da VACU (depois do layout)</div>
+<figure style="margin: 0">
+<model-viewer id="vacu-3d" src="/assets/pcb/vacu/board.glb" poster="/assets/pcb/vacu/board.webp" alt="Modelo 3D da PCB VACU 1.0" camera-controls auto-rotate camera-orbit="-30deg 50deg auto" tone-mapping="neutral" environment-image="neutral" shadow-intensity="1" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #F4F3EF">
+<button type="button" onclick="document.fullscreenElement ? document.exitFullscreen() : this.parentElement.requestFullscreen()" style="position: absolute; right: 8px; bottom: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #fff; color: #111; border: 1px solid #111; padding: 4px 8px; cursor: pointer">⛶ Ecrã inteiro</button>
+</model-viewer>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 8px">Figura 8-1. VACU 1.0, modelo 3D do Altium. Arraste para rodar, scroll para zoom.</figcaption>
+</figure>
 </article>
 <article>
 <h3 style="margin: 0 0 6px; font-size: 16px; font-weight: 600">8.2 Firmware da VCU, LART T-26e</h3>
@@ -172,7 +177,7 @@ h2{margin:0 0 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;fon
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #444">C · STM32 · CAN · <a href="https://github.com/FSLART/VCU_STM32_Firmware_V1">código</a></div>
 <figure style="margin: 16px 0 0">
 <img decoding="async" src="/assets/img/t26e-dash.jpg" alt="Papel por cima do encosto de cabeça do T-26e: + TEMPO PARA TESTAR" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
-<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 8px">Figura 8-1. "+ TEMPO PARA TESTAR", por cima do encosto de cabeça do T-26e.</figcaption>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 8px">Figura 8-2. "+ TEMPO PARA TESTAR", por cima do encosto de cabeça do T-26e.</figcaption>
 </figure>
 </article>
 <article>
@@ -180,14 +185,14 @@ h2{margin:0 0 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;fon
 <p style="margin: 0 0 8px; font-size: 15px; line-height: 1.6">A minha primeira PCB. O ESP32 encaixa na fileira interior do header e os duponts na exterior, para poupar espaço em breadboards pequenas.</p>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #444">KiCad</div>
 <figure style="margin: 16px 0 0">
-<model-viewer src="/assets/pcb/esp32-breakout/board.glb" poster="/assets/pcb/esp32-breakout/board.webp" alt="Modelo 3D da PCB do adaptador ESP32 para breadboard" camera-controls auto-rotate camera-orbit="-30deg 50deg auto" tone-mapping="neutral" environment-image="neutral" shadow-intensity="1" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #F4F3EF">
+<model-viewer id="esp32-3d" src="/assets/pcb/esp32-breakout/board.glb" poster="/assets/pcb/esp32-breakout/board.webp" alt="Modelo 3D da PCB do adaptador ESP32 para breadboard" camera-controls auto-rotate camera-orbit="-30deg 50deg auto" tone-mapping="neutral" environment-image="neutral" shadow-intensity="1" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #F4F3EF">
 <button type="button" onclick="document.fullscreenElement ? document.exitFullscreen() : this.parentElement.requestFullscreen()" style="position: absolute; right: 8px; bottom: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #fff; color: #111; border: 1px solid #111; padding: 4px 8px; cursor: pointer">⛶ Ecrã inteiro</button>
 </model-viewer>
 <script>
 // Full screen only: let the traces show faintly through the solder mask.
 // PaletteMaterial003 is the mask; the name changes if board.glb is re-optimized.
 document.addEventListener('fullscreenchange', () => {
-  const mv = document.querySelector('model-viewer');
+  const mv = document.getElementById('esp32-3d');
   const mask = mv.model?.getMaterialByName('PaletteMaterial003');
   if (!mask) return;
   const fs = document.fullscreenElement === mv;
@@ -195,7 +200,7 @@ document.addEventListener('fullscreenchange', () => {
   mask.pbrMetallicRoughness.setBaseColorFactor([1, 1, 1, fs ? 0.85 : 1]);
 });
 </script>
-<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 8px">Figura 8-2. Adaptador ESP32 para breadboard, modelo 3D do KiCad. Arraste para rodar, scroll para zoom.</figcaption>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 8px">Figura 8-3. Adaptador ESP32 para breadboard, modelo 3D do KiCad. Arraste para rodar, scroll para zoom.</figcaption>
 </figure>
 </article>
 <article>
